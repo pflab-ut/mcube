@@ -49,7 +49,7 @@ clean_and_invalidate_cache:
 clear_and_invalidate_l1_dcache: 
   mov x0, #0x0 // x0 = cache level
   msr csselr_el1, x0 // 0x0 for L1 D-cache, 0x2 for L2 D-cache.
-  
+  isb
   mrs x4, ccsidr_el1 // read cache size ID.
   and x1, x4, #0x7
   and x1, x1, #0x4 // x1 = cache line size
@@ -78,7 +78,7 @@ set_loop:
 clear_and_invalidate_l2_dcache: 
   mov x0, #0x2 // x0 = cache level
   msr csselr_el1, x0 // 0x0 for L1 D-cache, 0x2 for L2 D-cache.
-  
+  isb
   mrs x4, ccsidr_el1 // read cache size ID.
   and x1, x4, #0x7
   and x1, x1, #0x4 // x1 = cache line size
